@@ -1,9 +1,28 @@
 * Standard tool to used for building and management any java-based project. 
 * Before Maven, **Ant** project management tool was used
-* To overcome the problems of **Ant** and make task more easier for the users, Maven was introduced
+* To overcome the problems of **Ant** such as developers has to take care of project dependencies manually. If anything gets wrong with the dependencies, then developers has to spend more time in fixing those bugs. 
+* Therefore, to make task more easier for the users, Maven was introduced
 * It is a software project management and comprehension tool
 * It help users to handle the dependencies, build, reporting and documentation of the project
 * Help users to get complete status of the project development within short passage of time
+
+### Normal Flow of Creating Jar Files
+* Suppose if we want to use project files of one project into another. For this, we need to create **jar** file
+* Let's suppose we want to create jar file of project as **calculator.jar**
+* * App.java >> App.class (compiled version of App.java)
+* * TestApp.java >> TestApp.class (compiled version of TestApp.java)
+* * Run the unit test (to ensure every function/class is tested properly)
+* * Combine all class files to to a jar
+* These steps takes more time, as developer has to care about the dependencies of the projects. 
+* Therefore, **Ants** scripts cannot reduce work of developers.
+
+### Convention over Configuration Defaults in Maven
+* When maven project is created, following default structure of directories is created:
+* * src/main/java
+* * src/test/java
+* * pom.xml
+* Whenever maven command is executed, first pom.xml is executed.
+
 ## Goal/Objectives of Maven
 * Makes build process easier
 * Provides uniform build system(Allows building of project using POM and a set of plugins shared by all projects using Maven)
@@ -36,6 +55,27 @@
 * It is Maven's default POM
 * 
 
+### Maven Build Cycle
+It defines all the sequences of steps that are executed in any maven project.
+
+* validate
+* compile
+* test
+* package
+* verify
+* install 
+* deploy
+
+* All these commands are executed in cycle, for suppose, if we execute **install** then all previous commands such as validate, compile, test, package, and verify are executed
+
+### Commands for Maven Build Cycle
+
+* To compile maven project(src/main/java) : **mvn compile** on command line, and **compile** on eclipse
+* To compile test maven project (src/test/java) : **mvn test-compile** on command line, and **test-compile** on eclipse
+* Above two commands, creates **target** directory
+* To remove the **target directory**,  command **mvn clean** is used
+* To run the junit test, command **mvn test** is used. But before you have to compile src/main and src/test
+ 
 # Sources/References
 * https://maven.apache.org/guides/mini/guide-maven-evangelism.html
 * https://maven.apache.org/guides/introduction/introduction-to-the-pom.html
