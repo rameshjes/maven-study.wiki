@@ -17,6 +17,8 @@
 * Therefore, **Ants** scripts cannot reduce work of developers.
 
 ### Convention over Configuration Defaults in Maven
+Maven used **Convention** over **Configuration**, this means developers do not have to create build processes themselves. 
+Furthermore, developers do not have to mention complete details of the project, as Maven has default options for the project based on standard. 
 * When maven project is created, following default structure of directories is created:
 * * src/main/java
 * * src/test/java
@@ -53,7 +55,11 @@
 
 ### Super POM 
 * It is Maven's default POM
-* 
+* All POMs inherit from a parent or default (despite explicitly defined or not). This base POM is known as the Super POM, and contains values inherited by default.
+* Maven use the effective POM (configuration from super pom plus project configuration) to execute relevant goal. It helps developers to specify minimum configuration detail in his/her pom.xml. Although configurations can be overridden easily.
+* Whenever pom.xml is created, it inherits the some dependencies from the xml file called **super POM**
+* We can check the total number of dependencies in **Effective POM** tab
+* Super POM contains more dependencies and more lines of code as compare to current POM, as current POM file inherits most of the dependencies from the super POM
 
 ### Maven Build Cycle
 It defines all the sequences of steps that are executed in any maven project.
@@ -75,7 +81,12 @@ It defines all the sequences of steps that are executed in any maven project.
 * Above two commands, creates **target** directory
 * To remove the **target directory**,  command **mvn clean** is used
 * To run the junit test, command **mvn test** is used. But before you have to compile src/main and src/test
+
+### Maven Multi-module Project
+
+* 
  
 # Sources/References
 * https://maven.apache.org/guides/mini/guide-maven-evangelism.html
 * https://maven.apache.org/guides/introduction/introduction-to-the-pom.html
+* https://www.tutorialspoint.com/maven/maven_pom.htm
