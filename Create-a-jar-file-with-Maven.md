@@ -21,5 +21,5 @@
 * Inside ```Artificial Intelligence``` pom we would use ```modules``` tag to include all three children 
 * Inside children pom, we would use ```parent``` tag with ```artifact``` and ```group Id``` to create a relation between parent and children
 * To release the final product:
-* * We would execute ```mvn packaging``` on parent pom with goal ```packaging``` inside eclipse. This would create ```jar``` file in ```target``` directory of ```Machine Learning``` project and ```war``` file in ```target``` of ```Deep Learning``` project. Since ```Big Data``` has packaging type ```pom``` so no file will be generated in ```target``` directory of ```Big Data```
+* * We would execute ```mvn package``` on parent pom with goal ```packaging``` inside eclipse. This would create ```jar``` file in ```target``` directory of ```Machine Learning``` project and ```war``` file in ```target``` of ```Deep Learning``` project. Since ```Big Data``` has packaging type ```pom``` so no file will be generated in ```target``` directory of ```Big Data```
 
